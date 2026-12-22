@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MarkSend">
+  <defs>
+    <linearGradient id="ground" gradientUnits="userSpaceOnUse" x1="29.12" y1="59.57" x2="211.61" y2="552.82">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.13" stop-color="#ffffff"/>
+      <stop offset="0.25" stop-color="#fbfcfd"/>
+      <stop offset="0.38" stop-color="#f8f9fb"/>
+      <stop offset="0.5" stop-color="#f4f6f9"/>
+      <stop offset="0.62" stop-color="#f3f5f9"/>
+      <stop offset="0.75" stop-color="#eff2f7"/>
+      <stop offset="0.88" stop-color="#ebeff5"/>
+      <stop offset="1" stop-color="#e9edf4"/>
+    </linearGradient>
+    <linearGradient id="trail" gradientUnits="userSpaceOnUse" x1="82.32" y1="219.44" x2="429.39" y2="219.44">
+      <stop offset="0" stop-color="#1b6bff" stop-opacity="0"/>
+      <stop offset="0.07" stop-color="#1b6bff" stop-opacity="0.115"/>
+      <stop offset="0.17" stop-color="#1b6bff" stop-opacity="0.263"/>
+      <stop offset="0.29" stop-color="#1b6bff" stop-opacity="0.428"/>
+      <stop offset="0.44" stop-color="#1b6bff" stop-opacity="0.586"/>
+      <stop offset="0.63" stop-color="#1b6bff" stop-opacity="0.688"/>
+      <stop offset="0.79" stop-color="#1b6bff" stop-opacity="0.814"/>
+      <stop offset="0.92" stop-color="#1b6bff" stop-opacity="0.981"/>
+      <stop offset="1" stop-color="#1b6bff" stop-opacity="0.983"/>
+    </linearGradient>
+    <linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="213.37" y1="232.61" x2="213.37" y2="416.94">
+      <stop offset="0" stop-color="#fff" stop-opacity="0.625"/>
+      <stop offset="0.14" stop-color="#fff" stop-opacity="0.663"/>
+      <stop offset="0.29" stop-color="#fff" stop-opacity="0.799"/>
+      <stop offset="0.43" stop-color="#fff" stop-opacity="0.876"/>
+      <stop offset="0.57" stop-color="#fff" stop-opacity="0.964"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="1"/>
+    </linearGradient>
+    <linearGradient id="spark1" gradientUnits="userSpaceOnUse" x1="450.29" y1="196.14" x2="440.98" y2="229.97">
+      <stop offset="0" stop-color="#1b6bff" stop-opacity="0.785"/>
+      <stop offset="1" stop-color="#1b6bff" stop-opacity="0.909"/>
+    </linearGradient>
+    <linearGradient id="spark2" gradientUnits="userSpaceOnUse" x1="471.1" y1="229.51" x2="442.31" y2="249.41">
+      <stop offset="0" stop-color="#1b6bff" stop-opacity="0.746"/>
+      <stop offset="1" stop-color="#1b6bff" stop-opacity="0.96"/>
+    </linearGradient>
+    <mask id="rise" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><rect width="512" height="512" fill="url(#fade)"/></mask>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="112.82" fill="url(#ground)"/>
+  <rect x="17" y="17" width="478" height="478" rx="111.82" fill="none" stroke="#d5dae3" stroke-width="2"/>
+  <!-- 飛んだあとの軌跡 -->
+  <g mask="url(#rise)"><path fill="url(#trail)" d="M415.04 224.04C419.94 229.19 423.36 235.3 425.47 242.08C428.24 251.01 428.53 260.57 427.13 269.77C425.24 282.15 420.36 293.97 413.82 304.59C405.81 317.61 394.99 329.67 383.51 339.73C368.54 352.82 352.02 362.88 333.97 371.13C313.8 380.35 292.21 387.24 270.72 392.65C249.71 397.94 228.32 401.91 206.82 404.5C185.52 407.06 163.64 408.47 142.2 407.49C120.25 406.48 99.34 402.61 78 397.59L78 389.98C98.86 389.96 119.69 389.07 140.47 387.29C161.24 385.51 181.94 382.85 202.49 379.32C223.02 375.79 243.45 371.38 263.57 365.99C283.59 360.63 303.77 354.24 322.71 345.82C338.82 338.66 353.53 330.17 367.39 319.25C378.05 310.87 388.72 300.84 397.58 290.58C404.35 282.73 410.55 274.07 414.59 264.48C417.58 257.4 419.34 249.9 419.21 242.19C419.1 235.85 417.72 229.79 415.04 224.04Z"/></g>
+  <!-- 手書きの m -->
+  <path fill="#20242c" d="M213.29 231.1C223.62 219.3 230.68 210.12 243.18 200.86C257.77 190.04 273.84 183.61 287.8 183.38C303.22 183.13 316.55 190.46 323.9 202.65C330.84 214.15 331.57 228.51 331.44 239.77C331.27 254.05 329.72 262.93 331.16 272.9C332.13 279.66 334.3 285.66 340.97 286.01C348.79 286.41 360.9 278.95 367.23 274.85C380.25 266.41 387.07 260.36 390.7 258.47C396.26 255.59 399.48 259.78 398.77 263.21C397.79 267.93 387.38 280.86 377.48 290.9C368.58 299.92 357.4 309.37 343.9 318.15C332.68 325.45 322.47 330.66 314.3 330.78C306.05 330.91 295.29 325.89 290.08 311.34C285.92 299.76 285.56 282.89 285.93 272.92C286.4 260.21 288.91 236.21 276.71 238.06C267.97 239.38 252.66 253.84 241.09 269.48C225.06 291.13 215.39 315.94 213.51 319.95C210.38 326.61 201.69 333.52 192.22 333.35C181.98 333.17 170.94 324.73 171.18 311.45C171.3 304.89 174.56 276.43 174.88 256.01C175.37 225.61 169.34 226.52 164.95 228.49C151.75 234.42 134.93 258.27 123.72 280.63C115.98 296.08 106.61 319.41 101.69 341.81C101.65 342 98.34 357.05 83.26 360.19C67.75 363.43 56.14 350.61 57.06 338.54C57.46 333.39 63.86 279.79 102.34 226.15C111.49 213.39 137.4 179.76 167.38 179.04C180.27 178.72 193.28 184.52 202.53 197.78C208.51 206.35 210.97 215.21 213.29 231.1Z"/>
+  <!-- 紙飛行機 -->
+  <path fill="#1b6bff" d="M452.36 82.37A5 5 0 0 1 458.84 88.71Q436.34 147.87 416.82 208.07A6.59 6.59 0 0 1 406.91 211.34Q392.06 201.72 377.63 191.49A1.46 1.46 0 0 0 375.76 191.69Q364.46 202.78 353.81 214.5A4.45 4.45 0 0 1 346.15 211.57Q345.08 194.86 345 178.12A2.98 2.98 0 0 1 347.11 175.17Q350.31 173.8 353.73 173.14A0.93 0.93 0 0 0 354.08 172.94L405.42 126.55Q418.41 114.82 427.83 106.91Q419.22 110.35 405.42 119.09L336.37 162.81A6.12 6.12 0 0 1 331.18 163.45Q312.99 157.57 294.86 151.47A5.13 5.13 0 0 1 294.66 141.8Q373.46 111.95 452.36 82.37Z"/>
+  <!-- いきおいの線 -->
+  <path d="M435.3 222.44L455.98 203.66" fill="none" stroke="url(#spark1)" stroke-width="11.5" stroke-linecap="round"/>
+  <path d="M443.73 241.52L469.67 237.41" fill="none" stroke="url(#spark2)" stroke-width="11.32" stroke-linecap="round"/>
+</svg>
