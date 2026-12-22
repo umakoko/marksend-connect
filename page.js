@@ -47,7 +47,7 @@
   $('open').addEventListener('click', () => {
     $('hint').textContent = '';
     setTimeout(() => {
-      if (!document.hidden) $('hint').textContent = '開かないときは、アプリが入っていないか、古いのかもしれません';
+      if (!document.hidden) $('hint').textContent = 'MarkSend を入れるか、新しくしてください';
     }, 1500);
   });
 

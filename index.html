@@ -7,30 +7,26 @@
     <meta name="referrer" content="no-referrer">
     <meta name="robots" content="noindex">
     <meta name="color-scheme" content="light dark">
-    <title>MarkSend とつなぐ</title>
+    <title>MarkSend</title>
     <link rel="icon" href="icon.svg">
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <main>
       <img class="icon" src="icon.svg" alt="" width="96" height="96">
-      <h1>MarkSend とつなぐ</h1>
+      <h1>MarkSend</h1>
 
       <!-- QR コードから来たとき -->
       <section id="ready" hidden>
-        <p>iPad に MarkSend のアプリがあれば、ここからつながります</p>
-        <a id="open" class="main-button">MarkSend で開く</a>
+        <a id="open" class="main-button">開く</a>
         <p id="hint" class="note" role="status"></p>
-        <!-- App Store に出したら、ここを「App Store で入れる」のボタンに替える -->
-        <p class="note">アプリがまだないときは、先に iPad に入れてね。App Store には、まだ出していません</p>
+        <!-- App Store に出したら、ここに「App Store で入れる」のボタンを足す -->
       </section>
 
       <!-- QR コードなしで来たとき・リンクがおかしいとき -->
       <section id="empty">
-        <p>PC の MarkSend で「iPad とつなぐ」を開いて、QR コードを iPad のカメラで読み取ってね</p>
+        <p>PC の QR コードを、カメラで読み取ってください</p>
       </section>
-
-      <p class="note foot">つなぐための情報は、このページの置き場所には送られません</p>
     </main>
     <script src="page.js"></script>
   </body>
