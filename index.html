@@ -72,7 +72,7 @@
       <main>
         <section class="hero">
           <h1>PC の画面を iPad で<br>撮る。録画する。書く。</h1>
-          <p>MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画し、Apple Pencil で直接書き込んで、Claude Code などの AI チャットへ送るアプリです。AI で動画・3D モデル・サイトを作るとき、言葉では伝えにくい直したい所を、そのまま伝えられます。</p>
+          <p>言葉にしにくい直しを描いて AI に送る</p>
           <span class="ms-badge">公開準備中</span>
 
           <figure>
@@ -113,7 +113,6 @@
             </div>
             <figcaption class="below">
               <ol class="steps" id="steps"><li><span class="ms-icon ms-icon--camera ms-icon--s" aria-hidden="true"></span><span>撮る</span></li><li><span class="ms-icon ms-icon--pen ms-icon--s" aria-hidden="true"></span><span>書く</span></li><li><span class="ms-icon ms-icon--send ms-icon--s" aria-hidden="true"></span><span>送る</span></li><li><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span>AI が直す</span></li></ol>
-              <small class="ms-note">iPad の中は実際のアプリの画面です。家具の店・CM・AI の返事は、見本として作りました。</small>
             </figcaption>
           </figure>
         </section>
@@ -123,18 +122,18 @@
           <div class="cards">
             <article class="ms-card">
               <div class="ms-card__picture"><video src="img/photo.mp4" poster="img/photo.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="紙に描いたサイトのラフの写真に、赤い丸をつけて、メモを書いているところ"></video></div>
-              <div class="words"><h3>iPad の写真</h3><p class="muted">その場で撮った写真や、前に撮った写真に書き込めます。紙に描いたラフも、そのまま AI に渡せます。</p></div>
+              <div class="words"><h3>iPad の写真</h3><p class="muted">紙のラフもそのまま渡せる</p></div>
             </article>
             <article class="ms-card">
               <div class="ms-card__picture"><video src="img/model.mp4" poster="img/model.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="いすの 3D モデルに赤い線を書き込み、向きを変えているところ。線はいすについて動く"></video></div>
-              <div class="words"><h3>3D モデル</h3><p class="muted">線は表面にくっつくので、回してもずれません。FBX・GLB・OBJ・STL を開けます。</p></div>
+              <div class="words"><h3>3D モデル</h3><p class="muted">FBX・GLB・OBJ・STL</p></div>
             </article>
           </div>
           <ul class="small">
-            <li><span class="ms-icon ms-icon--film" aria-hidden="true"></span><h3>PC のファイル</h3><p class="muted">動画・画像・PDF を iPad で開けます。</p></li>
-            <li><span class="ms-icon ms-icon--basket" aria-hidden="true"></span><h3>カゴ</h3><p class="muted">何枚かためて、1 回で送れます。</p></li>
-            <li><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span><h3>AI から iPad へ</h3><p class="muted">AI が作った画像が届き、書き込めます。</p></li>
-            <li><span class="ms-icon ms-icon--copy" aria-hidden="true"></span><h3>PC にコピー</h3><p class="muted">ほかのアプリに貼り付けられます。</p></li>
+            <li><span class="ms-icon ms-icon--film" aria-hidden="true"></span><h3>動画・画像・PDF も開ける</h3></li>
+            <li><span class="ms-icon ms-icon--basket" aria-hidden="true"></span><h3>何枚もまとめて送れる</h3></li>
+            <li><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span><h3>AI の画像も iPad に届く</h3></li>
+            <li><span class="ms-icon ms-icon--copy" aria-hidden="true"></span><h3>PC にコピーできる</h3></li>
           </ul>
         </section>
 
@@ -142,38 +141,26 @@
           <div>
             <h2>必要なもの</h2>
             <dl class="ms-rows">
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span>iPad</dt><dd>iPadOS 17 以上。Apple Pencil でも指でも描けます。</dd></div>
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--monitor" aria-hidden="true"></span>PC</dt><dd>Windows か Mac。MarkSend の PC アプリを入れます。</dd></div>
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--chat" aria-hidden="true"></span>AI</dt><dd>Claude Code には、送るボタンだけで届きます。Codex では、チャットで「Send を読んで」と頼みます。</dd></div>
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--wifi" aria-hidden="true"></span>Wi-Fi</dt><dd>iPad と PC を同じ Wi-Fi につなぎます。</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span>iPad</dt><dd>iPadOS 17 以上</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--monitor" aria-hidden="true"></span>PC</dt><dd>Windows か Mac</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--chat" aria-hidden="true"></span>AI</dt><dd>Claude Code か Codex</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--wifi" aria-hidden="true"></span>Wi-Fi</dt><dd>iPad と PC で同じもの</dd></div>
             </dl>
           </div>
           <div>
             <h2>よくある質問</h2>
             <div class="ms-rows">
-              <details open>
-                <summary>いつから使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">いまは公開の準備をしています。使えるようになったら、このページに入手先を載せます。</p>
-              </details>
               <details>
                 <summary>無料で使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">撮る・書く・送るは、無料で使えるようにする予定です。一部の機能は有料になる予定です。</p>
+                <p class="muted">撮る・書く・送るは無料の予定です。有料プランも用意します。</p>
               </details>
               <details>
-                <summary>ブラウザ版の Claude や ChatGPT に送れますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">直接は送れません。書き込んだ絵を PC にコピーして、チャットに貼り付ける使い方はできます。</p>
+                <summary>ブラウザ版の Claude や ChatGPT でも使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
+                <p class="muted">絵を PC にコピーして、チャットに貼り付けられます。</p>
               </details>
               <details>
                 <summary>描いた絵は、どこに送られますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">iPad から自分の PC へ直接送ります。MarkSend のサーバーには送りません。AI に送ると、その絵は使っている AI のサービスに渡ります。</p>
-              </details>
-              <details>
-                <summary>使い方の記録は集めますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">アプリをよくするために、押したボタンの種類や回数、だいたいの場所などを集めます。描いた絵・メモの文字・写真は含みません。設定で止められます。</p>
-              </details>
-              <details>
-                <summary>iPad だけで使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">使えません。PC の MarkSend とつないで使います。</p>
+                <p class="muted">あなたの PC と、使っている AI だけです。</p>
               </details>
             </div>
           </div>
@@ -181,7 +168,8 @@
       </main>
 
       <footer>
-        <p class="ms-note">iPad・Apple Pencil・Mac は Apple Inc.、Windows は Microsoft、Claude は Anthropic、ChatGPT・Codex は OpenAI の商標です。MarkSend は、これらの会社とは関係のない個人のアプリです。</p>
+        <p>MarkSend（マークセンド）<a href="privacy/">プライバシーポリシー</a></p>
+        <p class="ms-note">iPad・Apple Pencil・Mac は Apple Inc. の商標です。ほかの製品名も、各社の商標です。</p>
       </footer>
     </div>
     <script src="page.js"></script>
