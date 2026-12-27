@@ -6,3 +6,5 @@ PC の MarkSend が出す QR コードから開くページです。iPad に Mar
 - このページは、値をどこにも送りません。外のファイルも読み込みません。
 
 [`ai/`](ai/index.html) は、AI が読んで、自分で MarkSend をつなぐための説明書です。合言葉は書きません。
+
+[`privacy/`](privacy/index.html) は、MarkSend のプライバシーポリシーです。見た目は `design.css` を使います。集めるものや使い方が変わったら、文と「決めた日」を直します。
