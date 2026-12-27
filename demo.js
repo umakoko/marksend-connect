@@ -87,7 +87,9 @@
     $('window').classList.toggle('rec', index === 1 && t >= RECORD[0] && t < RECORD[1]);
     const fixed = t >= part.sent + 2.7;
     on('site-after', index === 0 && fixed);
+    setText($('state'), fixed ? '直した後' : '直す前');
     on('clip', index === 1);
+    if (index === 1 && fixed && !$('clip-after').classList.contains('on')) $('clip-after').currentTime = 0; // 直した動きを、はじめから見せる
     on('clip-after', index === 1 && fixed);
     on('mine', t >= part.sent + 0.6);
     on('work', t >= part.sent + 1);

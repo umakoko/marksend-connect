@@ -7,7 +7,7 @@
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="light dark">
     <title>MarkSend｜PC の画面を iPad で撮って・録画して、書き込めるアプリ</title>
-    <meta name="description" content="MarkSend は、PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま Claude Code などの AI チャットへ送るアプリです。iPad の写真、PDF、3D モデルにも書き込めます。Windows と Mac に対応。公開準備中です。">
+    <meta name="description" content="MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま Claude Code などの AI チャットへ送るアプリです。iPad の写真、PDF、3D モデルにも書き込めます。Windows と Mac に対応。公開準備中です。">
     <link rel="canonical" href="https://umakoko.github.io/marksend-connect/">
     <link rel="icon" href="icon.svg">
     <meta property="og:type" content="website">
@@ -56,15 +56,6 @@
 
     <!-- ふつうに来たとき：紹介 -->
     <div class="site">
-      <svg class="faces" viewBox="520 0 456 288" aria-hidden="true">
-        <rect class="ink" x="520" y="64" width="208" height="224" rx="16"/>
-        <rect class="accent" x="736" y="-16" width="240" height="208" rx="16"/>
-        <rect class="soft" x="736" y="200" width="240" height="88" rx="16"/>
-        <rect class="surface" x="520" y="-24" width="208" height="80" rx="16"/>
-        <path stroke-width="16" d="M552 248C680 240 800 176 856 32"/>
-        <path class="soft-line" stroke-width="8" d="M552 272C704 264 832 192 888 40"/>
-        <path stroke-width="4" d="M576 224C672 208 776 152 828 40"/>
-      </svg>
       <header>
         <span class="brand"><img src="icon.svg" alt="" width="48" height="48">MarkSend</span>
       </header>
@@ -72,7 +63,7 @@
       <main>
         <section class="hero">
           <h1>PC の画面を iPad で<br>撮る。録画する。書く。</h1>
-          <p>言葉にしにくい直しを描いて AI に送る</p>
+          <p>直したい所を書いて AI に送る</p>
           <span class="ms-badge">公開準備中</span>
 
           <figure>
@@ -87,6 +78,7 @@
             <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真に赤い丸をつけて送ると、PC の AI がサイトを直す。つぎに、いすの CM 動画を iPad から録画し、コマを止めて動きを線で描いて送ると、AI が動きを直す。">
               <div class="pc">
                 <div class="window" id="window">
+                  <span class="ms-badge" id="state">直す前</span>
                   <img src="img/site.webp" width="1480" height="900" alt="">
                   <img id="site-after" src="img/site-after.webp" width="1480" height="900" alt="">
                   <video id="clip" src="img/cm.mp4" poster="img/cm.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
@@ -122,17 +114,17 @@
           <div class="cards">
             <article class="ms-card">
               <div class="ms-card__picture"><video src="img/photo.mp4" poster="img/photo.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="紙に描いたサイトのラフの写真に、赤い丸をつけて、メモを書いているところ"></video></div>
-              <div class="words"><h3>iPad の写真</h3><p class="muted">紙のラフもそのまま渡せる</p></div>
+              <div class="words"><h3>iPad の写真</h3><p class="muted">紙のラフもそのまま送れる</p></div>
             </article>
             <article class="ms-card">
-              <div class="ms-card__picture"><video src="img/model.mp4" poster="img/model.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="いすの 3D モデルに赤い線を書き込み、向きを変えているところ。線はいすについて動く"></video></div>
+              <div class="ms-card__picture"><video src="img/model.mp4" poster="img/model.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="赤い線を書き込んだ、いすの 3D モデル。左は書いたときの向き、右は向きを変えているところ。線はいすについて動く"></video></div>
               <div class="words"><h3>3D モデル</h3><p class="muted">FBX・GLB・OBJ・STL</p></div>
             </article>
           </div>
           <ul class="small">
-            <li><span class="ms-icon ms-icon--film" aria-hidden="true"></span><h3>動画・画像・PDF も開ける</h3></li>
+            <li><span class="ms-icon ms-icon--film" aria-hidden="true"></span><h3>PC の動画・画像・PDF を開ける</h3></li>
             <li><span class="ms-icon ms-icon--basket" aria-hidden="true"></span><h3>何枚もまとめて送れる</h3></li>
-            <li><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span><h3>AI の画像も iPad に届く</h3></li>
+            <li><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span><h3>AI が作った画像も iPad に届く</h3></li>
             <li><span class="ms-icon ms-icon--copy" aria-hidden="true"></span><h3>PC にコピーできる</h3></li>
           </ul>
         </section>
@@ -142,9 +134,9 @@
             <h2>必要なもの</h2>
             <dl class="ms-rows">
               <div class="ms-row"><dt><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span>iPad</dt><dd>iPadOS 17 以上</dd></div>
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--monitor" aria-hidden="true"></span>PC</dt><dd>Windows か Mac</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--monitor" aria-hidden="true"></span>PC</dt><dd>Windows か Mac（PC アプリを入れます）</dd></div>
               <div class="ms-row"><dt><span class="ms-icon ms-icon--chat" aria-hidden="true"></span>AI</dt><dd>Claude Code か Codex</dd></div>
-              <div class="ms-row"><dt><span class="ms-icon ms-icon--wifi" aria-hidden="true"></span>Wi-Fi</dt><dd>iPad と PC で同じもの</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--wifi" aria-hidden="true"></span>Wi-Fi</dt><dd>iPad と PC を同じ Wi-Fi に</dd></div>
             </dl>
           </div>
           <div>
@@ -152,15 +144,15 @@
             <div class="ms-rows">
               <details>
                 <summary>無料で使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">撮る・書く・送るは無料の予定です。有料プランも用意します。</p>
+                <p class="muted">撮る・書く・送るは無料の予定です。一部の機能は有料の予定です。</p>
               </details>
               <details>
                 <summary>ブラウザ版の Claude や ChatGPT でも使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">絵を PC にコピーして、チャットに貼り付けられます。</p>
+                <p class="muted">書いた画像を PC にコピーして貼り付けられます。</p>
               </details>
               <details>
-                <summary>描いた絵は、どこに送られますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
-                <p class="muted">あなたの PC と、使っている AI だけです。</p>
+                <summary>書いた画像はどこに送られますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
+                <p class="muted">自分の PC と使っている AI だけです。MarkSend のサーバーには送りません。</p>
               </details>
             </div>
           </div>
@@ -168,8 +160,8 @@
       </main>
 
       <footer>
-        <p>MarkSend（マークセンド）<a href="privacy/">プライバシーポリシー</a></p>
-        <p class="ms-note">iPad・Apple Pencil・Mac は Apple Inc. の商標です。ほかの製品名も、各社の商標です。</p>
+        <p class="last"><span>MarkSend</span><a href="privacy/">プライバシーポリシー</a></p>
+        <p class="ms-note">iPad・Apple Pencil・Mac は Apple Inc. の商標です。ほかの製品名も各社の商標です。</p>
       </footer>
     </div>
     <script src="page.js"></script>

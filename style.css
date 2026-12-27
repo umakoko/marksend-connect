@@ -132,27 +132,6 @@ html.from-qr .site {
   color: var(--muted);
 }
 
-/* 表紙の色の面。紙飛行機が飛んだあとの弧 */
-.faces {
-  position: absolute;
-  top: 0;
-  left: max(62vw, calc(50vw + 200px));
-  z-index: -1;
-  width: 640px;
-  height: 404px;
-}
-
-.site {
-  isolation: isolate;
-}
-
-.faces .ink { fill: var(--ink); }
-.faces .accent { fill: var(--accent); }
-.faces .soft { fill: var(--accent-soft); }
-.faces .surface { fill: var(--surface); }
-.faces path { fill: none; stroke: var(--surface); stroke-linecap: round; }
-.faces .soft-line { stroke: var(--accent-soft); }
-
 .site header {
   padding-top: var(--space-6);
 }
@@ -169,7 +148,7 @@ html.from-qr .site {
 }
 
 .site .hero {
-  margin-top: clamp(32px, 5vw, 56px);
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .site .hero > p {
@@ -179,7 +158,7 @@ html.from-qr .site {
 }
 
 .hero figure {
-  margin-top: clamp(32px, 5vw, 56px);
+  margin-top: clamp(24px, 3vw, 40px);
 }
 
 .above {
@@ -233,7 +212,20 @@ html.from-qr .site {
   object-position: 0 0;
 }
 
-.window > :not(:first-child) {
+/* 「直す前」「直した後」の札 */
+.demo .window > #state {
+  inset: auto var(--space-3) var(--space-3) auto;
+  z-index: 2;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.demo.pc-view .window > #state {
+  opacity: 1;
+}
+
+.window > :is(img, video):not([src="img/site.webp"]) {
   opacity: 0;
   transition: opacity 0.6s;
 }
@@ -441,6 +433,8 @@ html.from-qr .site {
 
 .small h3 {
   margin-top: var(--space-2);
+  text-wrap: balance;
+  word-break: auto-phrase;
 }
 
 /* ---- 必要なもの・質問 ---- */
@@ -474,13 +468,17 @@ details + details {
   border-top: 1px solid var(--line);
 }
 
-.site footer p:first-child {
+.last {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.site footer .last {
   margin-bottom: var(--space-2);
 }
 
 .site footer a {
-  display: inline-block;
-  margin-left: var(--space-4);
   color: var(--accent-ink);
 }
 
@@ -519,17 +517,6 @@ details[open] .ms-icon {
 }
 
 @media (max-width: 860px) {
-  .faces {
-    left: auto;
-    right: max(-14vw, -60px);
-    width: min(56vw, 240px);
-    height: auto;
-  }
-
-  .site .hero {
-    margin-top: max(24px, calc(min(35vw, 152px) - 44px));
-  }
-
   .site h1 {
     font-size: min(8.2vw, 52px);
   }
@@ -555,13 +542,13 @@ details[open] .ms-icon {
   }
 
   .demo {
-    aspect-ratio: 100 / 124;
+    aspect-ratio: 100 / 96;
   }
 
   .pc {
     grid-template-columns: none;
-    grid-template-rows: 50cqw 1fr;
-    height: 108cqw;
+    grid-template-rows: 44cqw 1fr;
+    height: 88cqw;
   }
 
   .window {
@@ -577,9 +564,9 @@ details[open] .ms-icon {
     display: none;
   }
 
+  .chat-name,
   #work {
-    display: flex;
-    gap: var(--space-4);
+    display: none;
   }
 
   .mine {
@@ -594,7 +581,7 @@ details[open] .ms-icon {
   }
 
   .ipad {
-    top: 24cqw;
+    top: 22cqw;
     left: 2.5cqw;
     width: 95cqw;
     padding: 1.8cqw;
@@ -610,7 +597,7 @@ details[open] .ms-icon {
   }
 
   .demo.pc-view .ipad {
-    transform: translateY(89cqw);
+    transform: translateY(69.5cqw);
   }
 
   .steps {
