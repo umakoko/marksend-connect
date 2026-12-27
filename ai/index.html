@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="color-scheme" content="light dark">
+<title>AI に MarkSend をつなぐ</title>
+<style>
+body{max-width:44rem;margin:0 auto;padding:2rem 1.25rem 4rem;font:16px/1.8 system-ui,sans-serif}
+h1{font-size:1.6rem;line-height:1.4}h2{font-size:1.15rem;margin-top:2.4rem}
+code{font:.9em ui-monospace,monospace;overflow-wrap:anywhere}
+pre{padding:.8rem 1rem;border:1px solid #8886;border-radius:8px;overflow-x:auto}pre code{overflow-wrap:normal}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid #8886;padding:.4rem .6rem;text-align:left;vertical-align:top}
+li{margin:.3rem 0}
+</style>
+</head>
+<body>
+<h1>AI に MarkSend をつなぐ</h1>
+<p>MarkSend は、iPad で描いた絵やメモを、PC の AI チャットに渡す道具です。</p>
+<p><strong>使う人へ：</strong>PC で動く AI に、次のように頼んでください。</p>
+<pre><code>https://umakoko.github.io/marksend-connect/ai/ を読んで、MarkSend をつないで</code></pre>
+<p>ここから下は、頼まれた AI が読む手順です。</p>
+
+<h2>始める前に</h2>
+<ul>
+<li>MarkSend は、PC の中で動く MCP サーバー（stdio）です。同じ PC でコマンドを動かせるか、ファイルを変えられる AI だけがつなげます。ブラウザ版の AI からは、つなげません。できないときは、そうユーザーに伝えて終わってください。</li>
+<li>Claude Code は、MarkSend の PC アプリの「AI」のページでつなぎます。この手順は使いません。</li>
+<li>設定を変える前に、どのファイルをどう変えるかをユーザーに伝えてください。</li>
+</ul>
+
+<h2>1. MarkSend の場所を調べる</h2>
+<p>次のファイルを読みます。</p>
+<ul>
+<li>Mac：<code>~/.marksend/mcp.json</code></li>
+<li>Windows：<code>%USERPROFILE%\.marksend\mcp.json</code></li>
+</ul>
+<p>中身は次の形です。</p>
+<pre><code>{
+  "name": "marksend",
+  "transport": "stdio",
+  "command": "（Node.js の場所）",
+  "args": ["（MarkSend の bridge.js の場所）"],
+  "folder": "（MarkSend のフォルダ）"
+}</code></pre>
+<ul>
+<li>ファイルがないときは、ユーザーに「MarkSend を新しい版にして、一度開いてください」と頼みます。場所を推測して書かないでください。</li>
+<li>同じフォルダの <code>config.json</code> には合言葉が入っています。読む必要はないので、開かないでください。</li>
+</ul>
+
+<h2>2. つなぐ</h2>
+<h3>Codex</h3>
+<p><code>folder</code> のフォルダで、次を実行します。</p>
+<pre><code>npm run connect codex</code></pre>
+<p>「Codex につなぎました」か「もうつながっています」と出たら、3 へ進みます。</p>
+<h3>ほかの AI</h3>
+<ol>
+<li>自分の公式の説明で、MCP サーバー（stdio）の足し方を確かめます。</li>
+<li>足すための公式のコマンドがあれば、それを使います。名前は <code>marksend</code>、動かすものは <code>command</code> と <code>args</code> の値です。どのフォルダでも使えるように、ユーザー全体の設定に足します。
+<br>例（GitHub Copilot CLI）：<code>copilot mcp add marksend -- "（command）" "（args の値）"</code></li>
+<li>コマンドがなければ、設定ファイルに足します。先にコピーを残し、ほかの設定は変えないでください。多くの AI では次の形です。</li>
+</ol>
+<pre><code>{
+  "mcpServers": {
+    "marksend": {
+      "command": "（command の値）",
+      "args": ["（args の値）"]
+    }
+  }
+}</code></pre>
+<p>Windows の場所を JSON に書くときは、<code>\</code> を <code>\\</code> にします。</p>
+
+<h2>3. 確かめる</h2>
+<ol>
+<li>ユーザーに、チャットを開き直してもらいます。開き直すまで、道具は見えないことがあります。</li>
+<li>次の 4 つの道具が見えれば、つながっています：<code>read_sends</code>、<code>wait_for_send</code>、<code>send_image_to_ipad</code>、<code>connect_info</code></li>
+<li>「MarkSend のハブが動いていません」と出たら、ユーザーに MarkSend を開いてもらいます。</li>
+</ol>
+<p>確かめるために <code>connect_info</code> は使わないでください。合言葉の入ったリンクが、チャットに出ます。</p>
+
+<h2>4. ユーザーに伝えること</h2>
+<ul>
+<li>iPad の MarkSend で、送り先を「なし」にして送ります。</li>
+<li>そのあと、チャットで「Send を読んで」と頼みます。</li>
+<li>MarkSend の道具を使ってよいか聞かれたら、許可します。</li>
+<li>先に「これから描くから待って」と頼むこともできます。</li>
+</ul>
+<table>
+<tr><th>AI</th><th>届き方</th></tr>
+<tr><td>Claude Code</td><td>送信ボタンだけで届く（PC アプリで設定したとき）</td></tr>
+<tr><td>Codex など、PC で動くほかの AI</td><td>「Send を読んで」と頼むと読む</td></tr>
+<tr><td>ブラウザ版の AI</td><td>つながらない</td></tr>
+</table>
+
+<h2>外すとき</h2>
+<ul>
+<li>Codex：<code>folder</code> のフォルダで <code>npm run disconnect codex</code></li>
+<li>ほかの AI：足した <code>marksend</code> の設定だけを消します。</li>
+</ul>
+</body>
+</html>
