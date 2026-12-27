@@ -369,12 +369,17 @@ html.from-qr .site {
   opacity: 0;
 }
 
-#pen {
-  opacity: 0;
+/* 書いている線の、いちばん先（動画の線がペン先に追いつくまでの分） */
+#wet {
+  fill: none;
+  stroke: var(--pen-red);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
-#pen image {
-  filter: drop-shadow(14px 5px 9px rgb(0 0 0 / 0.35));
+#pen {
+  opacity: 0;
 }
 
 .steps {

@@ -51,6 +51,15 @@
     [27.35, 1144, 788], [27.6, 1144, 788], [28.2, 1240, 700],
   ];
 
+  // ペン先が画面に付いている間（線を描く・ボタンを押す）。ほかの間は、少し浮かせる。
+  const TOUCH = [
+    [1.55, 1.75], [3.5, 4.46], [4.9, 6.05], [8.65, 8.85],
+    [16.75, 16.95], [19.85, 20], [21.8, 23.05], [23.5, 24.05], [24.15, 24.65], [24.75, 25.16], [27.35, 27.55],
+  ];
+  const DRAW = [1, 2, 7, 8, 9].map((i) => TOUCH[i]); // そのうち、赤い線を描いている間
+  const PEN_LONG = 672; // ペンの絵の長さ
+  const ELBOW = [1500, 1750]; // 書く人のひじ。画面の右下の、手前にある
+
   const between = (t, [from, to]) => Math.min(1, Math.max(0, (t - from) / (to - from)));
   const on = (id, yes) => $(id).classList.toggle('on', yes);
   const label = (node, text, icon) => { setText(node.lastElementChild, text); node.firstElementChild.className = `ms-icon ms-icon--${icon} ms-icon--s`; };
@@ -65,14 +74,57 @@
     return [a[1] + (b[1] - a[1]) * x, a[2] + (b[2] - a[2]) * x];
   }
 
+  // 手で持っているような傾き。返すのは、ペン先からペンの後ろまでの向きと長さ（真上から見た形）。
+  function leanAt(time, [x, y]) {
+    // ひじから先の向きで、もとの傾きが決まる
+    const arm = Math.atan2(ELBOW[1] - y, ELBOW[0] - x) - 0.5;
+    // 手はペン先より先に動くので、進む向きへ傾く。前後 0.24 秒の動きをならして、がくがくさせない
+    let [vx, vy, sum] = [0, 0, 0];
+    for (let d = -0.24; d < 0.25; d += 0.04) {
+      const weight = Math.exp(-((d / 0.12) ** 2));
+      const [px, py] = penAt(time + d);
+      vx += weight * d * px;
+      vy += weight * d * py;
+      sum += weight * d * d;
+    }
+    const speed = Math.hypot(vx, vy) / sum;
+    const push = (0.35 / (1 + (0.35 * speed) / 220)) / sum;
+    const [tx, ty] = [430 * Math.cos(arm) + vx * push, 430 * Math.sin(arm) + vy * push];
+    return [tx, ty, Math.min(640, Math.max(240, Math.hypot(tx, ty)))];
+  }
+
+  function movePen(time) {
+    const tip = penAt(time);
+    const [tx, ty, long] = leanAt(time, tip);
+    const away = Math.min(1, ...TOUCH.map(([from, to]) => Math.max(from - time, time - to, 0) / 0.3));
+    const lift = away * away * (3 - 2 * away);
+    const place = (id, x, y, dx, dy) => $(id).setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${((Math.atan2(dy, dx) * 180) / Math.PI + 90).toFixed(2)}) scale(1 ${(Math.hypot(dx, dy) / PEN_LONG).toFixed(3)})`);
+    const size = long / Math.hypot(tx, ty);
+    const [dx, dy] = [tx * size, ty * size];
+    place('pen-body', tip[0], tip[1] - 14 * lift, dx, dy);
+    // 影は、浮いている高さの分だけ左下へずれる。ペンが立つほど、影は後ろの方で離れる
+    const high = Math.sqrt(PEN_LONG ** 2 - long ** 2);
+    place('pen-shadow', tip[0] - 14 * lift, tip[1] + 20 * lift, dx - high * 0.12, dy + high * 0.2);
+  }
+
+  // 動画の線は、ペン先より少しおくれて出る。その間を同じ赤い線でつないで、ペン先と線の先をそろえる
+  function drawWet(time) {
+    const LATE = 0.16;
+    const line = DRAW.find(([from, to]) => time > from && time < to + LATE);
+    const points = [];
+    if (line) for (let t = Math.max(line[0], time - LATE), to = Math.min(line[1], time); t < to; t += 0.01) points.push(penAt(t));
+    if (line && time < line[1]) points.push(penAt(time));
+    $('wet').setAttribute('points', points.map((p) => p.map((v) => v.toFixed(1)).join()).join(' '));
+  }
+
   function show(time) {
     const index = time < PARTS[1].from ? 0 : 1;
     const part = PARTS[index];
     const t = time - part.from;
 
-    const [x, y] = penAt(time);
+    movePen(time);
+    drawWet(time);
     const shown = PEN[index];
-    $('pen').setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(38)`);
     $('pen').style.opacity = Math.min(between(time, [shown[0], shown[0] + 0.3]), 1 - between(time, [shown[1] - 0.3, shown[1]]));
     const tap = part.taps.find(([at]) => t >= at && t < at + 0.45);
     $('tap').style.opacity = tap ? 0.5 * (1 - between(t, [tap[0], tap[0] + 0.45])) : 0;
