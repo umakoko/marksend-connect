@@ -1,5 +1,6 @@
 // QR コードのリンクの「#」のうしろを読んで、MarkSend のアプリへ渡す。
 // 形：#v=1&t=<合言葉>&ca=<証明書の指紋>&a=<アドレス>:<ポート>（a は 1〜4 個）
+// リンクに値がないときは、紹介のページになる。
 // 「#」のうしろは、ブラウザがサイトへ送らない。このページも、どこへも送らない・外のものを読み込まない。
 (() => {
   const $ = (id) => document.getElementById(id);
@@ -31,7 +32,7 @@
   }
 
   function start() {
-    const fresh = location.hash.length > 1;
+    const fresh = location.hash.startsWith('#v='); // 「#use」などは、紹介の中の行き先
     let text = location.hash.slice(1);
     try {
       if (fresh) sessionStorage.setItem(KEEP, text);
@@ -40,6 +41,7 @@
       // 置けないとき（プライベートブラウズなど）は、開き直すと消えるだけ
     }
     if (fresh) history.replaceState(null, '', location.pathname); // 合言葉を、アドレス欄と履歴に残さない
+    document.documentElement.classList.toggle('from-qr', Boolean(text)); // QR コードなしで来たら、紹介を出す（style.css）
     show(read(text));
   }
 
