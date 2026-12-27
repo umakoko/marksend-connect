@@ -91,6 +91,7 @@ html.from-qr .site {
 }
 
 .site :is(p, dd, h2) {
+  word-break: auto-phrase;
   text-wrap: pretty;
 }
 
