@@ -71,16 +71,18 @@
               <div class="ms-tabs" id="tabs" role="tablist" aria-label="見本">
                 <button type="button" role="tab" aria-selected="true"><span class="ms-icon ms-icon--camera ms-icon--s" aria-hidden="true"></span>撮る</button>
                 <button type="button" role="tab" aria-selected="false"><span class="ms-icon ms-icon--video ms-icon--s" aria-hidden="true"></span>録画</button>
+                <button type="button" role="tab" aria-selected="false"><span class="ms-icon ms-icon--motion ms-icon--s" aria-hidden="true"></span>囲んで動かす</button>
               </div>
               <button class="ms-button" id="play" type="button" hidden><span class="ms-icon ms-icon--pause ms-icon--s" aria-hidden="true"></span><span>止める</span></button>
             </div>
             <!-- 動く見本。iPad の中は 1 本の動画で、その時刻に合わせて demo.js がまわりを動かす -->
-            <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真に赤い丸をつけて送ると、PC の AI がサイトを直す。つぎに、いすの CM 動画を iPad から録画し、コマを止めて動きを線で描いて送ると、AI が動きを直す。">
+            <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真を丸で囲んでコメントを書いて送ると、PC の AI がサイトを直す。つぎに、いすの CM 動画を iPad から録画し、3 つのコマに書き込んでまとめて送ると、AI が動画を直す。さいごに、画面の中のいすを囲み、ペンでカゴまでなぞって動かして送ると、AI がその動きをサイトに付ける。">
               <div class="pc">
                 <div class="window" id="window">
                   <span class="ms-badge" id="state">直す前</span>
                   <img src="img/site.webp" width="1480" height="900" alt="">
                   <img id="site-after" src="img/site-after.webp" width="1480" height="900" alt="">
+                  <div id="move"><img src="img/site-move.webp" width="1480" height="900" alt=""><img id="cart" src="img/cart.webp" width="78" height="78" alt=""><img id="fly" src="img/fly.webp" width="300" height="307" alt=""></div>
                   <video id="clip" src="img/cm.mp4" poster="img/cm.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
                   <video id="clip-after" src="img/cm-after.mp4" poster="img/cm-after.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
                 </div>
@@ -88,8 +90,9 @@
                   <p class="chat-name"><span class="ms-icon ms-icon--chat ms-icon--s" aria-hidden="true"></span>AI チャット</p>
                   <p class="mine before" id="asked">家具の店のトップページを作って</p>
                   <p class="before" id="answered">localhost:3000 に作りました。</p>
-                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">ボタンを大きく。写真はもっと明るく</p></div>
-                  <ul class="reply" id="work"><li id="read"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span>送られた絵を見る</li><li id="fix"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span id="file">Hero.tsx を直す</span></li></ul>
+                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">1. ボタンを大きく
+2. もっと明るく</p></div>
+                  <ul class="reply" id="work"><li id="read"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span>送られた絵を見る</span></li><li id="fix"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span id="file">Hero.tsx を直す</span></li></ul>
                   <p class="reply" id="done">「いすを見る」のボタンを大きくして、部屋の写真を明るくしました。</p>
                 </div>
               </div>

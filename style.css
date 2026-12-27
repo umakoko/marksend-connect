@@ -226,9 +226,34 @@ html.from-qr .site {
   opacity: 1;
 }
 
-.window > :is(img, video):not([src="img/site.webp"]) {
+.window > :is(div, img, video):not([src="img/site.webp"]) {
   opacity: 0;
   transition: opacity 0.6s;
+}
+
+/* 囲んで動かす：いすがカゴへ飛ぶ */
+.demo .window > #move {
+  right: auto;
+  aspect-ratio: 1480 / 900;
+}
+
+#cart,
+#fly {
+  position: absolute;
+  opacity: 0;
+}
+
+.site #cart {
+  top: 10.67%;
+  left: 94.86%;
+  width: 3.51%;
+  height: auto;
+}
+
+.site #fly {
+  width: 24.7%;
+  height: auto;
+  translate: -48% -49.6%;
 }
 
 /* 撮った瞬間の光と、録画中の赤いわく */
@@ -286,6 +311,10 @@ html.from-qr .site {
   padding: var(--space-2);
   border-radius: var(--radius-m);
   background: var(--accent-soft);
+}
+
+#memo {
+  white-space: pre-line;
 }
 
 #mine img {
@@ -557,6 +586,12 @@ details[open] .ms-icon {
     height: 88cqw;
   }
 
+  .demo .window > #move {
+    top: -13%;
+    right: 0;
+    height: auto;
+  }
+
   .window {
     border-right: 0;
     border-bottom: 1px solid var(--line);
@@ -604,6 +639,29 @@ details[open] .ms-icon {
 
   .demo.pc-view .ipad {
     transform: translateY(69.5cqw);
+  }
+
+  /* 3 つの見本と、止めるボタンを 1 行に収める */
+  .above .ms-tabs .ms-icon {
+    display: none;
+  }
+
+  .above .ms-tabs button {
+    padding-inline: 10px;
+  }
+
+  #play {
+    min-width: var(--size-touch);
+    padding-inline: 0;
+  }
+
+  #play span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
   }
 
   .steps {
