@@ -10,11 +10,11 @@
   // 見本は 2 つ：画面を撮る・画面を録画する。from は始まりの時刻（秒）。ほかの時刻は、始まりから数える。
   const PARTS = [
     {
-      from: 0, end: 15, first: '撮る', taps: [[1.6, 94], [8.7, 1144]], full: 2.4, sent: 9.1, steps: [0, 3, 8.5, 10.4],
+      from: 0, end: 15, first: ['撮る', 'camera'], taps: [[1.6, 94], [8.7, 1144]], full: 2.4, sent: 9.1, steps: [0, 3, 8.5, 10.4],
       picture: 'img/sent-shot.webp', memo: 'ボタンを大きく。パンの写真はもっと明るく', reply: '「予約する」のボタンを大きくして、パンの写真を明るくしました。',
     },
     {
-      from: 15, end: 34, first: '録画する', taps: [[1.8, 142], [4.9, 142], [12.4, 1144]], full: 5.8, sent: 12.8, steps: [0, 6.4, 12.2, 14.1],
+      from: 15, end: 34, first: ['録画', 'video'], taps: [[1.8, 142], [4.9, 142], [12.4, 1144]], full: 5.8, sent: 12.8, steps: [0, 6.4, 12.2, 14.1],
       picture: 'img/sent-rec.webp', memo: 'だんだん低くはずむように', reply: 'はずむたびに低くなるように、ボールの動きを直しました。',
     },
   ];
@@ -50,6 +50,7 @@
 
   const between = (t, [from, to]) => Math.min(1, Math.max(0, (t - from) / (to - from)));
   const on = (id, yes) => $(id).classList.toggle('on', yes);
+  const label = (node, text, icon) => { setText(node.lastElementChild, text); node.firstElementChild.className = `ms-icon ms-icon--${icon} ms-icon--s`; };
   const setText = (node, text) => { if (node.textContent !== text) node.textContent = text; };
 
   function penAt(t) {
@@ -92,14 +93,14 @@
     setText($('memo'), part.memo);
     setText($('done'), part.reply);
 
-    tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === index)));
-    setText(steps[0], part.first);
+    tabs.forEach((tab, i) => tab.setAttribute('aria-selected', String(i === index)));
+    label(steps[0], ...part.first);
     const now = part.steps.findLastIndex((at) => t >= at);
     steps.forEach((step, i) => step.classList.toggle('now', i === now));
   }
 
   const STILL = 8.4; // 動かさないときに見せる所
-  const clips = [...document.querySelectorAll('.clip video')];
+  const clips = [...document.querySelectorAll('.cards video')];
   const balls = [$('ball'), $('ball-after')];
   let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
   let seen = false;
@@ -118,7 +119,7 @@
 
   function update() {
     cancelAnimationFrame(frame);
-    setText(button, playing ? '止める' : '動かす');
+    label(button, ...(playing ? ['止める', 'pause'] : ['動かす', 'play']));
     for (const video of [film, ...balls]) run(video, playing && seen);
     for (const video of clips) run(video, playing && Boolean(video.dataset.seen));
     if (playing && seen) tick();
