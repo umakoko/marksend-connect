@@ -275,6 +275,18 @@ html.from-qr .site {
   font: var(--text-action);
 }
 
+/* 前のやりとり。本物のチャットに見えるように */
+.before {
+  color: var(--muted);
+}
+
+.chat .mine.before {
+  width: auto;
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  opacity: 1;
+}
+
 .mine {
   align-self: flex-end;
   width: 88%;
@@ -284,7 +296,9 @@ html.from-qr .site {
 }
 
 #mine img {
+  aspect-ratio: 2;
   margin-bottom: var(--space-1);
+  object-fit: cover;
   border-radius: var(--radius-s);
 }
 
@@ -302,8 +316,19 @@ html.from-qr .site {
   color: var(--muted);
 }
 
-#work:not(.on) {
-  display: none;
+#work li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+#work .ms-icon {
+  opacity: 0.25;
+}
+
+#work .ok .ms-icon {
+  opacity: 1;
+  color: var(--ok-ink);
 }
 
 .ipad {
@@ -314,7 +339,7 @@ html.from-qr .site {
   padding: 1.3cqw;
   border-radius: 2.8cqw;
   background: var(--pen-black);
-  box-shadow: var(--shadow-3);
+  box-shadow: inset 0 0 0 0.18cqw #8b8f96, inset 0 0 0 0.3cqw #3a3c40, var(--shadow-3);
   transition: transform 0.8s cubic-bezier(0.3, 0, 0.1, 1);
 }
 
@@ -355,14 +380,8 @@ html.from-qr .site {
   opacity: 0;
 }
 
-/* 紙と同じで、暗い画面でも白いペン */
-.pen-tip {
-  fill: var(--on-paper);
-}
-
-.pen-body {
-  fill: var(--paper);
-  stroke: var(--on-paper);
+#pen image {
+  filter: drop-shadow(14px 5px 9px rgb(0 0 0 / 0.35));
 }
 
 .steps {
@@ -514,6 +533,12 @@ details[open] .ms-icon {
   }
 }
 
+@container (max-width: 1040px) {
+  .chat .before {
+    display: none;
+  }
+}
+
 @media (max-width: 600px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
@@ -536,6 +561,15 @@ details[open] .ms-icon {
 
   .chat {
     padding: var(--space-3);
+  }
+
+  .chat .before {
+    display: none;
+  }
+
+  #work {
+    display: flex;
+    gap: var(--space-4);
   }
 
   .mine {

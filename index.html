@@ -72,7 +72,7 @@
       <main>
         <section class="hero">
           <h1>PC の画面を iPad で<br>撮る。録画する。書く。</h1>
-          <p>MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画し、Apple Pencil で直接書き込んで、Claude Code などの AI チャットへ送るアプリです。</p>
+          <p>MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画し、Apple Pencil で直接書き込んで、Claude Code などの AI チャットへ送るアプリです。AI で動画・3D モデル・サイトを作るとき、言葉では伝えにくい直したい所を、そのまま伝えられます。</p>
           <span class="ms-badge">公開準備中</span>
 
           <figure>
@@ -84,19 +84,21 @@
               <button class="ms-button" id="play" type="button" hidden><span class="ms-icon ms-icon--pause ms-icon--s" aria-hidden="true"></span><span>止める</span></button>
             </div>
             <!-- 動く見本。iPad の中は 1 本の動画で、その時刻に合わせて demo.js がまわりを動かす -->
-            <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真に赤い丸をつけて送ると、PC の AI がサイトを直す。つぎに、PC で動いているアニメーションを iPad から録画し、コマを止めて動きを線で描いて送ると、AI が動きを直す。">
+            <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真に赤い丸をつけて送ると、PC の AI がサイトを直す。つぎに、いすの CM 動画を iPad から録画し、コマを止めて動きを線で描いて送ると、AI が動きを直す。">
               <div class="pc">
                 <div class="window" id="window">
                   <img src="img/site.webp" width="1480" height="900" alt="">
                   <img id="site-after" src="img/site-after.webp" width="1480" height="900" alt="">
-                  <video id="ball" src="img/ball.mp4" poster="img/ball.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
-                  <video id="ball-after" src="img/ball-after.mp4" poster="img/ball-after.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
+                  <video id="clip" src="img/cm.mp4" poster="img/cm.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
+                  <video id="clip-after" src="img/cm-after.mp4" poster="img/cm-after.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
                 </div>
                 <div class="chat">
                   <p class="chat-name"><span class="ms-icon ms-icon--chat ms-icon--s" aria-hidden="true"></span>AI チャット</p>
-                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">ボタンを大きく。パンの写真はもっと明るく</p></div>
-                  <p class="reply" id="work">直しています…</p>
-                  <p class="reply" id="done">「予約する」のボタンを大きくして、パンの写真を明るくしました。</p>
+                  <p class="mine before" id="asked">家具の店のトップページを作って</p>
+                  <p class="before" id="answered">localhost:3000 に作りました。</p>
+                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">ボタンを大きく。写真はもっと明るく</p></div>
+                  <ul class="reply" id="work"><li id="read"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span>送られた絵を見る</li><li id="fix"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span id="file">Hero.tsx を直す</span></li></ul>
+                  <p class="reply" id="done">「いすを見る」のボタンを大きくして、部屋の写真を明るくしました。</p>
                 </div>
               </div>
               <div class="ipad">
@@ -104,14 +106,14 @@
                   <video id="film" src="img/hero.mp4" poster="img/hero.webp" width="1416" height="984" muted loop playsinline preload="auto"></video>
                   <svg viewBox="0 0 1180 820" aria-hidden="true">
                     <circle id="tap" r="30"/>
-                    <g id="pen"><path class="pen-tip" d="M0 0L9 -30L-9 -30Z"/><path class="pen-body" d="M-9 -30H9L13 -52V-400Q0 -412 -13 -400V-52Z"/></g>
+                    <g id="pen"><image href="img/pencil.webp" x="-30" y="-672" width="60" height="680"/></g>
                   </svg>
                 </div>
               </div>
             </div>
             <figcaption class="below">
               <ol class="steps" id="steps"><li><span class="ms-icon ms-icon--camera ms-icon--s" aria-hidden="true"></span><span>撮る</span></li><li><span class="ms-icon ms-icon--pen ms-icon--s" aria-hidden="true"></span><span>書く</span></li><li><span class="ms-icon ms-icon--send ms-icon--s" aria-hidden="true"></span><span>送る</span></li><li><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span>AI が直す</span></li></ol>
-              <small class="ms-note">iPad の中は実際の画面です。PC と AI の返事はイメージです。</small>
+              <small class="ms-note">iPad の中は実際のアプリの画面です。家具の店・CM・AI の返事は、見本として作りました。</small>
             </figcaption>
           </figure>
         </section>
