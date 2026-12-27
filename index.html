@@ -6,14 +6,14 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
     <meta name="color-scheme" content="light dark">
-    <title>MarkSend｜iPad で撮って、書いて、PC の AI に送るアプリ</title>
-    <meta name="description" content="MarkSend は、iPad で撮った写真に Apple Pencil で書き込んで、そのまま PC の Claude Code などの AI チャットへ送るアプリです。PC の画面・動画・3D モデルにも書き込めます。Windows と Mac に対応。公開準備中です。">
+    <title>MarkSend｜PC の画面を iPad で撮って・録画して、書き込めるアプリ</title>
+    <meta name="description" content="MarkSend は、PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま Claude Code などの AI チャットへ送るアプリです。iPad の写真、PDF、3D モデルにも書き込めます。Windows と Mac に対応。公開準備中です。">
     <link rel="canonical" href="https://umakoko.github.io/marksend-connect/">
     <link rel="icon" href="icon.svg">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="MarkSend">
-    <meta property="og:title" content="MarkSend：iPad で撮って、書いて、AI に送る">
-    <meta property="og:description" content="iPad で撮った写真に Apple Pencil で書き込んで、そのまま PC の AI チャットへ送るアプリ。">
+    <meta property="og:title" content="MarkSend：PC の画面を、撮る。録る。iPad で、そのまま書く。">
+    <meta property="og:description" content="PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま AI チャットへ送るアプリ。">
     <meta property="og:url" content="https://umakoko.github.io/marksend-connect/">
     <meta property="og:image" content="https://umakoko.github.io/marksend-connect/img/og.png">
     <meta property="og:image:width" content="1200">
@@ -29,7 +29,7 @@
         "@type": "SoftwareApplication",
         "name": "MarkSend",
         "alternateName": "マークセンド",
-        "description": "iPad で撮った写真に Apple Pencil で書き込んで、そのまま PC の AI チャットへ送るアプリ。",
+        "description": "PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま AI チャットへ送るアプリ。",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "iPadOS 17 以上、Windows、macOS",
         "url": "https://umakoko.github.io/marksend-connect/",
@@ -66,62 +66,55 @@
 
       <main>
         <section class="hero">
-          <h1>撮って、<span class="ring">書いて<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M96 8C190 -4 294 10 296 48 297 90 190 99 118 96 40 93 3 76 5 46 8 12 110 0 214 11"/></svg></span>、<br>AI に送る。</h1>
-          <p>MarkSend（マークセンド）は、iPad で撮った写真に Apple Pencil で書き込んで、<br>そのまま PC の Claude Code などの AI チャットへ送るアプリです。</p>
+          <h1>PC の画面を、<span class="set">撮る。録る。</span><br>iPad で、<span class="set">そのまま<span class="ring">書く<svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M96 8C190 -4 294 10 296 48 297 90 190 99 118 96 40 93 3 76 5 46 8 12 110 0 214 11"/></svg></span>。</span></h1>
+          <p>MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま Claude Code などの AI チャットへ送るアプリです。</p>
           <p class="soon">公開準備中<span>iPad と、Windows・Mac</span></p>
 
           <figure>
-            <!-- 動く見本。動かすのは demo.js。動かないときは、書き込んだところの絵になる -->
-            <div class="demo" id="demo" role="img" aria-label="使い方の見本。紙に描いたサイトのラフを iPad で撮り、写真に赤い丸を 2 つつけ、「このラフをサイトにして。左の丸は予約ボタン、右はパンの写真」とメモを書いて送ると、PC の AI がサイトを作る。">
+            <div class="tabs" id="tabs"><button type="button" aria-pressed="true">画面を撮る</button><button type="button" aria-pressed="false">画面を録画する</button></div>
+            <!-- 動く見本。iPad の中は 1 本の動画で、その時刻に合わせて demo.js がまわりを動かす -->
+            <div class="demo" id="demo" role="group" aria-label="使い方の見本。PC の画面を iPad から撮り、ボタンと写真に赤い丸をつけて送ると、PC の AI がサイトを直す。つぎに、PC で動いているアニメーションを iPad から録画し、コマを止めて動きを線で描いて送ると、AI が動きを直す。">
               <div class="pc">
-                <div class="window"><img src="img/site-empty.webp" width="1480" height="900" alt=""><img id="after" src="img/site.webp" width="1480" height="900" alt=""></div>
+                <div class="window" id="window">
+                  <img src="img/site.webp" width="1480" height="900" alt="">
+                  <img id="site-after" src="img/site-after.webp" width="1480" height="900" alt="">
+                  <video id="ball" src="img/ball.mp4" poster="img/ball.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
+                  <video id="ball-after" src="img/ball-after.mp4" poster="img/ball-after.webp" width="1184" height="720" muted loop playsinline preload="auto"></video>
+                </div>
                 <div class="chat">
-                  <p class="chat-name">AI チャット</p>
-                  <div class="mine" id="mine"><span class="thumb"><img src="img/photo.webp" width="1600" height="1200" alt=""><svg viewBox="128 61 925 694"><use href="#ink-button"/><use href="#ink-bread"/></svg></span><p>このラフをサイトにして。左の丸は予約ボタン、右はパンの写真</p></div>
-                  <p class="reply" id="work">作っています…</p>
-                  <p class="reply" id="done">サイトを作りました。左に「予約する」ボタン、右にパンの写真を入れています。</p>
+                  <p class="chat-name">PC の AI チャット</p>
+                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">ボタンを大きく。パンの写真はもっと明るく</p></div>
+                  <p class="reply" id="work">直しています…</p>
+                  <p class="reply" id="done">「予約する」のボタンを大きくして、パンの写真を明るくしました。</p>
                 </div>
               </div>
               <div class="ipad">
                 <div class="screen">
-                  <img src="img/board.webp" width="1770" height="1230" alt="">
-                  <div id="camera"><img id="view" src="img/photo.webp" width="1600" height="1200" alt=""><i></i></div>
-                  <div id="flash"></div>
-                  <svg viewBox="0 0 1180 820">
-                    <g class="ink" id="ink">
-                      <path id="ink-button" pathLength="1" d="M354 404Q369 403 383 403Q398 403 412 404Q425 405 437 407Q449 409 459 411Q468 414 477 417Q484 421 489 424Q493 428 495 432Q494 437 491 441Q485 445 477 448Q467 452 454 454Q441 456 426 458Q411 458 396 458Q381 457 367 456Q355 454 343 452Q332 450 322 447Q313 444 306 440Q300 436 296 432Q294 428 295 424Q298 419 303 415Q311 411 322 408Q335 405 349 403Q364 402 379 401"/>
-                      <path id="ink-bread" pathLength="1" d="M641 282Q661 275 683 270Q705 267 728 267Q750 269 770 273Q790 279 808 286Q825 294 841 303Q854 314 866 325Q876 338 883 352Q888 366 889 381Q886 396 880 411Q870 425 856 438Q838 448 818 457Q797 463 774 467Q750 468 727 467Q705 464 684 459Q665 452 647 444Q630 435 615 425Q602 413 591 401Q583 387 577 372Q574 357 575 342Q580 326 589 311Q602 298 619 285Q638 276 660 268"/>
-                    </g>
-                    <g id="memo"><rect x="204" y="776" width="700" height="28"/><text id="memo-text" x="207" y="795">このラフをサイトにして。左の丸は予約ボタン、右はパンの写真</text></g>
-                    <circle id="tap" r="34"/>
+                  <video id="film" src="img/hero.mp4" poster="img/hero.webp" width="1416" height="984" muted loop playsinline preload="auto"></video>
+                  <svg viewBox="0 0 1180 820" aria-hidden="true">
+                    <circle id="tap" r="30"/>
                     <g id="pen"><path class="pen-tip" d="M0 0L9 -30L-9 -30Z"/><path class="pen-body" d="M-9 -30H9L13 -52V-400Q0 -412 -13 -400V-52Z"/><path class="pen-light" d="M-8 -54V-398"/></g>
                   </svg>
                 </div>
               </div>
             </div>
             <figcaption>
-              <ol id="steps"><li>撮る</li><li>書く</li><li>送る</li><li>AI が作る</li></ol>
+              <ol id="steps"><li>撮る</li><li>書く</li><li>送る</li><li>AI が直す</li></ol>
               <button id="play" type="button" hidden>止める</button>
-              <small>書き込む画面は実際の画面です。写真・カメラ・PC・AI の返事はイメージです。</small>
+              <small>iPad の中は実際の画面です。PC の画面と AI の返事はイメージです。</small>
             </figcaption>
           </figure>
         </section>
 
         <section class="say">
-          <h2>写真を PC に移す、<br>そのひと手間がいらない。</h2>
-          <p>iPad のカメラで撮るか、前に撮った写真を選んで、その上に書くだけ。書き込んだ写真とメモが、いっしょに AI に届きます。</p>
+          <h2>「右上の、あのボタン」<br>と書かなくていい。</h2>
+          <p>直したい所に丸をつけて、送るだけ。録画なら、何秒の、どのコマかも AI に伝わります。書き込んだ絵とメモが、いっしょに届きます。</p>
         </section>
 
         <section id="can" class="clip">
-          <h2>PC の画面にも、書ける。</h2>
-          <p>iPad のボタンを押すと、いまの PC の画面が iPad に出ます。「右上の、あのボタン」と説明する代わりに、丸をつけて送れます。</p>
-          <div class="ipad"><video src="img/screen.mp4" poster="img/screen.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="PC で作っているサイトを iPad に出し、ボタンと写真に赤い丸をつけて、メモを書いているところ"></video></div>
-        </section>
-
-        <section class="clip">
-          <h2>動画は、止めて書く。</h2>
-          <p>PC の動画や画面の録画を開き、気になるコマに書き込めます。何秒の、どのコマかも AI に伝わります。</p>
-          <div class="ipad"><video src="img/video.mp4" poster="img/video.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="ボールがはずむ動画を途中のコマで止め、だんだん低くなる動きを赤い線で描いているところ"></video></div>
+          <h2>iPad の写真にも、書ける。</h2>
+          <p>iPad のカメラで撮った写真や、前に撮った写真にも書き込めます。紙に描いたラフを撮って、そのまま AI に渡せます。</p>
+          <div class="ipad"><video src="img/photo.mp4" poster="img/photo.webp" width="1416" height="984" muted loop playsinline preload="none" aria-label="紙に描いたサイトのラフの写真に、赤い丸をつけて、メモを書いているところ"></video></div>
         </section>
 
         <section class="clip">
@@ -133,7 +126,7 @@
         <section class="more">
           <h2>ほかにも。</h2>
           <ul>
-            <li><h3>画像と PDF</h3><p>PC や iPad にある画像と PDF にも、書き込めます。</p></li>
+            <li><h3>PC のファイル</h3><p>PC にある動画・画像・PDF を iPad で開いて、書き込めます。</p></li>
             <li><h3>カゴ</h3><p>何枚かの絵をためて、1 回でまとめて送れます。</p></li>
             <li><h3>AI から iPad へ</h3><p>「iPad に出して」と頼むと、AI が作った画像が iPad に届き、その上に書き込めます。</p></li>
             <li><h3>PC にコピー</h3><p>書き込んだ絵を、PC のほかのアプリに貼り付けられます。</p></li>
