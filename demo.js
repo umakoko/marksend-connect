@@ -1,4 +1,4 @@
-// 紹介ページの動く見本。iPad の中の動画の時刻に合わせて、ペン・PC の画面・チャットを動かす（外とのやりとりはしない）。
+// 紹介ページの動く見本。iPad の中の動画の時刻に合わせて、ペン・PC の画面・チャットを動かす（このサイトの動画のほかは、何も受け取らない・送らない）。
 (() => {
   const $ = (id) => document.getElementById(id);
   const demo = $('demo');
@@ -225,7 +225,25 @@
     frame = requestAnimationFrame(tick);
   }
 
+  // 動画は、全部受け取ってから見せる。置き場（Cloudflare Pages）は動画を少しずつ渡せないので、そのままだと iPad や iPhone の Safari で動かないことがある
+  async function load(video) {
+    if (video.dataset.asked) return;
+    video.dataset.asked = '1';
+    try {
+      const answer = await fetch(video.dataset.src);
+      if (!answer.ok) throw new Error(answer.status);
+      const file = URL.createObjectURL(await answer.blob());
+      const at = video.currentTime; // 受け取る前に選んだ所から始める
+      video.src = file;
+      video.currentTime = at;
+      update();
+    } catch {
+      delete video.dataset.asked; // 受け取れないときは、止まった絵のまま。次に見えたときに、もう一度ためす
+    }
+  }
+
   const run = (video, yes) => {
+    if (!video.src) return; // まだ受け取っていない
     if (!yes) video.pause();
     // 省電力のときなどは、押すまで動かせない
     else if (video.paused) video.play().catch((err) => { if (video === film && err.name === 'NotAllowedError') setPlaying(false); });
@@ -247,6 +265,7 @@
   // 見えているときだけ動かす
   const watcher = new IntersectionObserver((entries) => {
     for (const { target, isIntersecting } of entries) {
+      if (isIntersecting) for (const video of target === demo ? [film, ...screens] : [target]) load(video);
       if (target === demo) seen = isIntersecting;
       else if (isIntersecting) target.dataset.seen = '1';
       else delete target.dataset.seen;
