@@ -580,45 +580,56 @@ details[open] .ms-icon {
     aspect-ratio: 100 / 96;
   }
 
+  /* 小さい画面では、送ったあとにチャットだけを大きく見せて、直ったら結果と返事に替える */
   .pc {
-    grid-template-columns: none;
-    grid-template-rows: 44cqw 1fr;
-    height: 88cqw;
-  }
-
-  .demo .window > #move {
-    top: -13%;
-    right: 0;
-    height: auto;
+    display: block;
+    height: 91cqw;
   }
 
   .window {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 57.8cqw;
     border-right: 0;
     border-bottom: 1px solid var(--line);
+    transition: transform 0.5s;
+  }
+
+  .demo.pc-view:not(.fixed) .window {
+    transform: translateY(-101%);
   }
 
   .chat {
+    gap: var(--space-2);
+    height: 100%;
     padding: var(--space-3);
+    font-size: 4.2cqw;
+    line-height: 1.45;
   }
 
-  .chat .before {
+  .chat .before,
+  .demo.fixed :is(#mine, #work) {
     display: none;
   }
 
-  .chat-name,
-  #work {
-    display: none;
+  .demo.fixed .chat {
+    padding-top: calc(57.8cqw + var(--space-3));
   }
 
   .mine {
-    display: grid;
-    grid-template-columns: 30cqw 1fr;
-    gap: var(--space-2);
-    width: auto;
+    width: 84%;
   }
 
   #mine img {
-    margin: 0;
+    aspect-ratio: 2.1;
+  }
+
+  #done {
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-m);
+    background: var(--stage);
   }
 
   .ipad {
@@ -638,7 +649,7 @@ details[open] .ms-icon {
   }
 
   .demo.pc-view .ipad {
-    transform: translateY(69.5cqw);
+    transform: translateY(80cqw);
   }
 
   /* 3 つの見本と、止めるボタンを 1 行に収める */

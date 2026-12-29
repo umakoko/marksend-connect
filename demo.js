@@ -93,7 +93,8 @@
   const starts = PARTS.map((_, i) => PARTS.slice(0, i).reduce((sum, part) => sum + part.end, 0));
   const FLASH = 1.7; // 撮った瞬間
   const RECORD = [1.85, 4.9]; // 録画している間
-  const FLY = [3.4, 5.4]; // いすがカゴへ飛ぶ間（送ってから）
+  const FIXED = 3.6; // AI が直し終わるまで（送ってから）。その前に、チャットを読む間をとる
+  const FLY = [4.3, 6.3]; // いすがカゴへ飛ぶ間（送ってから）
   const FLY_WAY = [[209, 653], [683, 106], [1413, 123]]; // 飛ぶ道。iPad でなぞった道と同じ形（PC の画面を 1480×900 としたとき）
   const PEN_LONG = 672; // ペンの絵の長さ
   const ELBOW = [1500, 1750]; // 書く人のひじ。画面の右下の、手前にある
@@ -187,7 +188,8 @@
     demo.classList.toggle('pc-view', t >= part.sent);
     $('window').classList.toggle('flash', index !== 1 && t >= FLASH && t < FLASH + 0.12);
     $('window').classList.toggle('rec', index === 1 && t >= RECORD[0] && t < RECORD[1]);
-    const fixed = t >= part.sent + 2.7;
+    const fixed = t >= part.sent + FIXED;
+    demo.classList.toggle('fixed', fixed);
     on('site-after', index === 0 && fixed);
     on('move', index === 2);
     fly(index === 2 ? t - part.sent : 0);
@@ -198,9 +200,9 @@
     on('mine', t >= part.sent + 0.6);
     on('work', t >= part.sent + 1);
     setText($('read').lastElementChild, part.read ?? '送られた絵を見る');
-    $('read').classList.toggle('ok', t >= part.sent + 1.5);
+    $('read').classList.toggle('ok', t >= part.sent + 2);
     $('fix').classList.toggle('ok', fixed);
-    on('done', t >= part.sent + 3);
+    on('done', t >= part.sent + FIXED + 0.3);
     if ($('sent').getAttribute('src') !== part.picture) $('sent').src = part.picture;
     for (const [id, text] of [['memo', part.memo], ['done', part.reply], ['asked', part.asked], ['answered', part.answered], ['file', part.file]]) setText($(id), text);
 
