@@ -3,31 +3,155 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'">
     <meta name="referrer" content="no-referrer">
-    <meta name="robots" content="noindex">
     <meta name="color-scheme" content="light dark">
-    <title>MarkSend</title>
+    <title>MarkSend｜PC の画面を iPad で撮って・録画して、書き込めるアプリ</title>
+    <meta name="description" content="MarkSend（マークセンド）は、PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま Claude Code などの AI チャットへ送るアプリです。iPad の写真、PDF、3D モデルにも書き込めます。Windows と Mac に対応。公開準備中です。">
+    <link rel="canonical" href="https://marksend.pages.dev/">
     <link rel="icon" href="icon.svg">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="MarkSend">
+    <meta property="og:title" content="MarkSend：PC の画面を iPad で撮る。録画する。書く。">
+    <meta property="og:description" content="PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま AI チャットへ送るアプリ。">
+    <meta property="og:url" content="https://marksend.pages.dev/">
+    <meta property="og:image" content="https://marksend.pages.dev/img/og.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="stylesheet" href="design.css">
     <link rel="stylesheet" href="style.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "MarkSend",
+        "alternateName": "マークセンド",
+        "description": "PC の画面を iPad から撮影・録画して、Apple Pencil で直接書き込み、そのまま AI チャットへ送るアプリ。",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "iPadOS 17 以上、Windows、macOS",
+        "url": "https://marksend.pages.dev/",
+        "image": "https://marksend.pages.dev/img/og.png",
+        "inLanguage": "ja"
+      }
+    </script>
   </head>
   <body>
-    <main>
-      <img class="icon" src="icon.svg" alt="" width="96" height="96">
-      <h1>MarkSend</h1>
+    <div class="site">
+      <header>
+        <span class="brand"><img src="icon.svg" alt="" width="48" height="48">MarkSend</span>
+      </header>
 
-      <!-- QR コードから来たとき -->
-      <section id="ready" hidden>
-        <a id="open" class="main-button">開く</a>
-        <p id="hint" class="note" role="status"></p>
-        <!-- App Store に出したら、ここに「App Store で入れる」のボタンを足す -->
-      </section>
+      <main>
+        <section class="hero">
+          <h1>PC の画面を iPad で<br>撮る。録画する。書く。</h1>
+          <p>直したい所を書いて AI に送る</p>
+          <span class="ms-badge">公開準備中</span>
 
-      <!-- QR コードなしで来たとき・リンクがおかしいとき -->
-      <section id="empty">
-        <p>PC の QR コードを、カメラで読み取ってください</p>
-      </section>
-    </main>
-    <script src="page.js"></script>
+          <figure>
+            <div class="above">
+              <div class="ms-tabs" id="tabs" role="tablist" aria-label="見本">
+                <button type="button" role="tab" aria-selected="true"><span class="ms-icon ms-icon--camera ms-icon--s" aria-hidden="true"></span>撮る</button>
+                <button type="button" role="tab" aria-selected="false"><span class="ms-icon ms-icon--video ms-icon--s" aria-hidden="true"></span>録画</button>
+                <button type="button" role="tab" aria-selected="false"><span class="ms-icon ms-icon--motion ms-icon--s" aria-hidden="true"></span>囲んで動かす</button>
+              </div>
+              <button class="ms-button" id="play" type="button" hidden><span class="ms-icon ms-icon--pause ms-icon--s" aria-hidden="true"></span><span>止める</span></button>
+            </div>
+            <!-- 動く見本。iPad の中は 1 本の動画で、その時刻に合わせて demo.js がまわりを動かす -->
+            <div class="demo" id="demo" role="group" aria-label="使い方の見本。喫茶店のサイトを iPad から撮り、ボタンと写真を丸で囲んでコメントを書いて送ると、PC の AI がサイトを直す。つぎに、香水の CM 動画を iPad から録画し、3 つのコマに書き込んでまとめて送ると、AI が動画を直す。さいごに、毛糸でできた空のアニメのプロペラ機を囲み、ペンで宙返りの道をなぞって送ると、AI がその動きを付ける。">
+              <div class="pc">
+                <div class="window" id="window">
+                  <span class="ms-badge" id="state">直す前</span>
+                  <img src="img/site.webp" width="1480" height="900" alt="">
+                  <div id="site-after"><img src="img/site-after.webp" width="1480" height="900" alt=""><video id="steam" data-src="img/steam.mp4" width="1004" height="566" muted loop playsinline></video></div>
+                  <img id="sky" src="img/sky.webp" width="1480" height="900" alt="">
+                  <video id="sky-after" data-src="img/sky-after.mp4" poster="img/sky-after.webp" width="1184" height="720" muted loop playsinline></video>
+                  <video id="clip" data-src="img/cm.mp4" poster="img/cm.webp" width="1184" height="720" muted loop playsinline></video>
+                  <video id="clip-after" data-src="img/cm-after.mp4" poster="img/cm-after.webp" width="1184" height="720" muted loop playsinline></video>
+                </div>
+                <div class="chat">
+                  <p class="chat-name"><span class="ms-icon ms-icon--chat ms-icon--s" aria-hidden="true"></span>PC の AI チャット</p>
+                  <p class="mine before" id="asked">喫茶店のサイトを作って</p>
+                  <p class="before" id="answered">localhost:3000 に作りました。</p>
+                  <div class="mine" id="mine"><img id="sent" src="img/sent-shot.webp" width="560" height="361" alt=""><p id="memo">1. ボタンを大きく
+2. 湯気を出す</p></div>
+                  <ul class="reply" id="work"><li id="read"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span>送られた絵を見る</span></li><li id="fix"><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span id="file">Hero.tsx を直す</span></li></ul>
+                  <p class="reply" id="done">「席を予約する」のボタンを大きくして、コーヒーに湯気を付けました。</p>
+                </div>
+              </div>
+              <div class="ipad">
+                <div class="screen">
+                  <video id="film" data-src="img/hero.mp4" poster="img/hero.webp" width="1416" height="984" muted loop playsinline></video>
+                  <svg viewBox="0 0 1180 820" aria-hidden="true">
+                    <circle id="tap" r="30"/>
+                    <g id="wet"><polyline/><polyline/></g>
+                    <g id="pen"><image id="pen-shadow" href="img/pencil-shadow.webp" x="-60" y="-702" width="120" height="740"/><image id="pen-body" href="img/pencil.webp" x="-30" y="-672" width="60" height="680"/></g>
+                  </svg>
+                </div>
+              </div>
+            </div>
+            <figcaption class="below">
+              <ol class="steps" id="steps"><li><span class="ms-icon ms-icon--camera ms-icon--s" aria-hidden="true"></span><span>撮る</span></li><li><span class="ms-icon ms-icon--pen ms-icon--s" aria-hidden="true"></span><span>書く</span></li><li><span class="ms-icon ms-icon--send ms-icon--s" aria-hidden="true"></span><span>送る</span></li><li><span class="ms-icon ms-icon--check ms-icon--s" aria-hidden="true"></span><span>AI が直す</span></li></ol>
+            </figcaption>
+          </figure>
+        </section>
+
+        <section>
+          <h2>写真にも 3D にも書ける</h2>
+          <div class="cards">
+            <article class="ms-card">
+              <div class="ms-card__picture"><video data-src="img/photo.mp4" poster="img/photo.webp" width="1416" height="984" muted loop playsinline aria-label="部屋の写真に、ほしい棚をペンで描いて、丸で囲んで、コメントを書いているところ"></video></div>
+              <div class="words"><h3>iPad の写真</h3><p class="muted">部屋に棚を描き足して送れる</p></div>
+            </article>
+            <article class="ms-card">
+              <div class="ms-card__picture"><video data-src="img/model.mp4" poster="img/model.webp" width="1416" height="984" muted loop playsinline aria-label="機関車の 3D モデルの前に丸をつけて「ここに金の星」、向きを変えて、うしろの石炭に「石炭を山盛りに」と書いているところ。丸は機関車について動く"></video></div>
+              <div class="words"><h3>3D モデル</h3><p class="muted">FBX・GLB・OBJ・STL</p></div>
+            </article>
+          </div>
+          <ul class="small">
+            <li><span class="ms-icon ms-icon--film" aria-hidden="true"></span><h3>PC の動画・画像・PDF を開ける</h3></li>
+            <li><span class="ms-icon ms-icon--basket" aria-hidden="true"></span><h3>何枚もまとめて送れる</h3></li>
+            <li><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span><h3>AI が作った画像も iPad に届く</h3></li>
+            <li><span class="ms-icon ms-icon--copy" aria-hidden="true"></span><h3>PC にコピーできる</h3></li>
+          </ul>
+        </section>
+
+        <section class="pair">
+          <div>
+            <h2>必要なもの</h2>
+            <dl class="ms-rows">
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--tablet" aria-hidden="true"></span>iPad</dt><dd>iPadOS 17 以上</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--monitor" aria-hidden="true"></span>PC</dt><dd>Windows か Mac（PC アプリを入れます）</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--chat" aria-hidden="true"></span>AI</dt><dd>Claude Code か Codex</dd></div>
+              <div class="ms-row"><dt><span class="ms-icon ms-icon--wifi" aria-hidden="true"></span>Wi-Fi</dt><dd>iPad と PC を同じ Wi-Fi に</dd></div>
+            </dl>
+          </div>
+          <div>
+            <h2>よくある質問</h2>
+            <div class="ms-rows">
+              <details>
+                <summary>無料で使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
+                <p class="muted">撮る・書く・送るは無料の予定です。一部の機能は有料の予定です。</p>
+              </details>
+              <details>
+                <summary>ブラウザ版の Claude や ChatGPT でも使えますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
+                <p class="muted">書いた画像を PC にコピーして貼り付けられます。</p>
+              </details>
+              <details>
+                <summary>書いた画像はどこに送られますか？<span class="ms-icon ms-icon--down ms-icon--s" aria-hidden="true"></span></summary>
+                <p class="muted">自分の PC と使っている AI だけです。MarkSend のサーバーには送りません。</p>
+              </details>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p class="last"><span>MarkSend</span><a href="https://umakoko.github.io/marksend-connect/privacy/">プライバシーポリシー</a></p>
+        <p class="ms-note">iPad・Apple Pencil・Mac は Apple Inc. の商標です。ほかの製品名も各社の商標です。</p>
+      </footer>
+    </div>
+    <script src="demo.js"></script>
   </body>
 </html>

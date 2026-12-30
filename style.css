@@ -1,95 +1,633 @@
+/* このサイトだけの見た目。色・文字・すき間は design.css の名前で使う。
+   アプリの文字は 5 つだけなので、見出しの大きい字だけ、ここで足す。 */
+
 :root {
-  color-scheme: light dark;
-  --bg: #f4f6f9;
-  --ink: #20242c;
-  --muted: #565e6b;
-  --accent: #1b6bff;
-  --on-accent: #ffffff;
+  --text-display: 700 clamp(40px, 5.4vw, 60px)/1.25 var(--font-sans);
+  --text-title: 700 clamp(24px, 3vw, 32px)/1.4 var(--font-sans);
+  --gap-section: clamp(64px, 8vw, 104px);
+  --edge: max(16px, calc((100vw - 1120px) / 2));
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #14171d;
-    --ink: #eef1f6;
-    --muted: #a9b2c0;
-    --accent: #5b9aff;
-    --on-accent: #08142b;
+/* ---- 紹介 ---- */
+
+.site {
+  position: relative;
+  overflow-x: clip;
+}
+
+.site * {
+  min-width: 0;
+}
+
+.site :is(h1, h2, h3, p, ul, ol, dl, dd, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.site :is(p, dd, h2) {
+  word-break: auto-phrase;
+  text-wrap: pretty;
+}
+
+.site :is(ul, ol) {
+  list-style: none;
+}
+
+.site :is(img, video) {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.site :is(header, section, footer) {
+  padding-inline: var(--edge);
+}
+
+.site section {
+  margin-top: var(--gap-section);
+}
+
+.site h1 {
+  margin-bottom: var(--space-4);
+  font: var(--text-display);
+  letter-spacing: -0.02em;
+}
+
+.site h2 {
+  margin-bottom: var(--space-6);
+  font: var(--text-title);
+  letter-spacing: -0.01em;
+}
+
+.site h3 {
+  font: var(--text-heading);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.site header {
+  padding-top: var(--space-6);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font: var(--text-heading);
+}
+
+.site .brand img {
+  width: 48px;
+}
+
+.site .hero {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.site .hero > p {
+  text-wrap: balance;
+  max-width: 35em;
+  margin-bottom: var(--space-4);
+}
+
+.hero figure {
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.above {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+/* 動く見本。大きさは、見本の横幅に合わせて cqw で決める */
+.demo {
+  position: relative;
+  aspect-ratio: 1000 / 570;
+  container-type: inline-size;
+  border-radius: var(--radius-l);
+  background: var(--stage);
+  overflow: hidden;
+}
+
+.pc {
+  isolation: isolate;
+  position: absolute;
+  top: 2.5cqw;
+  left: 2.5cqw;
+  display: grid;
+  grid-template-columns: 68fr 32fr;
+  width: 95cqw;
+  height: 40cqw;
+  border-radius: var(--radius-l);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  opacity: 0.45;
+  transition: opacity 0.5s;
+}
+
+.window {
+  position: relative;
+  border-right: 1px solid var(--line);
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.demo .window > * {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0 0;
+}
+
+/* 「直す前」「直した後」の札 */
+.demo .window > #state {
+  inset: auto var(--space-3) var(--space-3) auto;
+  z-index: 2;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.demo.pc-view .window > #state {
+  opacity: 1;
+}
+
+.window > :is(div, img, video):not([src="img/site.webp"]) {
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+
+/* 直した後のサイト：写真の所だけ、湯気の動画を重ねる */
+.demo .window > #site-after {
+  right: auto;
+  aspect-ratio: 1480 / 900;
+}
+
+#site-after > img {
+  width: 100%;
+  height: 100%;
+}
+
+#steam {
+  position: absolute;
+  top: 17.78%;
+  left: 32.16%;
+  width: 67.84%;
+  height: 62.89%;
+}
+
+/* 撮った瞬間の光と、録画中の赤いわく */
+.window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--paper);
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.window.flash::after {
+  opacity: 0.85;
+  transition: none;
+}
+
+.window.rec::after {
+  border: max(3px, 0.45cqw) solid var(--danger);
+  background: none;
+  opacity: 1;
+}
+
+.chat {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  font: var(--text-note);
+}
+
+.chat-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font: var(--text-action);
+}
+
+/* 前のやりとり。本物のチャットに見えるように */
+.before {
+  color: var(--muted);
+}
+
+.chat .mine.before {
+  width: auto;
+  max-width: 88%;
+  padding: var(--space-2) var(--space-3);
+  opacity: 1;
+}
+
+.mine {
+  align-self: flex-end;
+  width: 88%;
+  padding: var(--space-2);
+  border-radius: var(--radius-m);
+  background: var(--accent-soft);
+}
+
+#memo {
+  white-space: pre-line;
+}
+
+#mine img {
+  aspect-ratio: 2;
+  margin-bottom: var(--space-1);
+  object-fit: cover;
+  border-radius: var(--radius-s);
+}
+
+.mine,
+.reply {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+#demo .on {
+  opacity: 1;
+}
+
+#work {
+  color: var(--muted);
+}
+
+#work li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+#work .ms-icon {
+  opacity: 0.25;
+}
+
+#work .ok .ms-icon {
+  opacity: 1;
+  color: var(--ok-ink);
+}
+
+.ipad {
+  position: absolute;
+  top: 2cqw;
+  left: 13cqw;
+  width: 74cqw;
+  padding: 1.3cqw;
+  border-radius: 2.8cqw;
+  background: var(--pen-black);
+  box-shadow: inset 0 0 0 0.18cqw #8b8f96, inset 0 0 0 0.3cqw #3a3c40, var(--shadow-3);
+  transition: transform 0.8s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.screen {
+  position: relative;
+}
+
+.demo .screen video {
+  border-radius: 1.6cqw;
+}
+
+.screen svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.demo:is(.pc-view, .half) .pc {
+  opacity: 1;
+}
+
+.demo.half .ipad {
+  transform: translateY(24cqw);
+}
+
+.demo.pc-view .ipad {
+  transform: translateY(43cqw);
+}
+
+#tap {
+  fill: var(--pen-blue);
+  opacity: 0;
+}
+
+/* 書いている線の、いちばん先（動画の線がペン先に追いつくまでの分） */
+#wet {
+  fill: none;
+  stroke: var(--pen-blue);
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* 囲むときの青い線は、白いふちつき */
+#wet > :first-child {
+  stroke: #fff;
+  stroke-width: 11;
+}
+
+#wet.red {
+  stroke: var(--pen-red);
+  stroke-width: 6;
+}
+
+#wet.red > :first-child {
+  stroke: none;
+}
+
+#pen {
+  opacity: 0;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--muted);
+  font: var(--text-action);
+}
+
+.demo.ready ~ .below .now {
+  color: var(--accent-ink);
+}
+
+.below {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-6);
+  margin-top: var(--space-3);
+}
+
+/* ---- できること ---- */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-6);
+}
+
+.site .ms-card__picture {
+  aspect-ratio: 1416 / 984;
+}
+
+.words {
+  padding: var(--space-4) var(--space-4) var(--space-6);
+}
+
+.words p,
+.small p {
+  margin-top: var(--space-1);
+}
+
+.site .small {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-6);
+}
+
+.small h3 {
+  margin-top: var(--space-2);
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+
+/* ---- 必要なもの・質問 ---- */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-section) var(--space-6);
+  align-items: start;
+}
+
+.pair .ms-row {
+  justify-content: flex-start;
+  align-items: flex-start;
+  padding-block: var(--space-4);
+}
+
+.pair dt {
+  display: flex;
+  flex: none;
+  gap: var(--space-3);
+  width: 104px;
+  font-weight: 600;
+}
+
+.pair dt .ms-icon {
+  margin-top: 1px;
+}
+
+details + details {
+  border-top: 1px solid var(--line);
+}
+
+.last {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-4);
+}
+
+.site footer .last {
+  margin-bottom: var(--space-2);
+}
+
+.site footer a {
+  color: var(--accent-ink);
+}
+
+summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 56px;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary:focus-visible {
+  outline-offset: -3px;
+}
+
+details[open] .ms-icon {
+  transform: rotate(180deg);
+}
+
+.site details p {
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.site footer {
+  margin-top: var(--gap-section);
+  padding-block: var(--space-6);
+  border-top: 1px solid var(--line);
+}
+
+@media (max-width: 860px) {
+  .site h1 {
+    font-size: min(8.2vw, 52px);
+  }
+
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site .small {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-* {
-  box-sizing: border-box;
+@container (max-width: 1040px) {
+  .chat .before {
+    display: none;
+  }
 }
 
-[hidden] {
-  display: none !important;
+@media (max-width: 600px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .demo {
+    aspect-ratio: 100 / 96;
+  }
+
+  /* 小さい画面では、送ったあとにチャットだけを大きく見せて、直ったら結果と返事に替える */
+  .pc {
+    display: block;
+    height: 91cqw;
+  }
+
+  .window {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+    height: 57.8cqw;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    transition: transform 0.5s;
+  }
+
+  .demo.pc-view:not(.fixed) .window {
+    transform: translateY(-101%);
+  }
+
+  .chat {
+    gap: var(--space-2);
+    height: 100%;
+    padding: var(--space-3);
+    font-size: 4.2cqw;
+    line-height: 1.45;
+  }
+
+  .chat .before,
+  .demo.fixed :is(#mine, #work) {
+    display: none;
+  }
+
+  .demo.fixed .chat {
+    padding-top: calc(57.8cqw + var(--space-3));
+  }
+
+  .mine {
+    width: 84%;
+  }
+
+  #mine img {
+    aspect-ratio: 2.1;
+  }
+
+  #done {
+    align-self: flex-start;
+    padding: var(--space-2) var(--space-3);
+    border-radius: var(--radius-m);
+    background: var(--stage);
+  }
+
+  .ipad {
+    top: 22cqw;
+    left: 2.5cqw;
+    width: 95cqw;
+    padding: 1.8cqw;
+    border-radius: 4.5cqw;
+  }
+
+  .demo .screen video {
+    border-radius: 2.8cqw;
+  }
+
+  .demo.half .ipad {
+    transform: translateY(32cqw);
+  }
+
+  .demo.pc-view .ipad {
+    transform: translateY(80cqw);
+  }
+
+  /* 3 つの見本と、止めるボタンを 1 行に収める */
+  .above .ms-tabs .ms-icon {
+    display: none;
+  }
+
+  .above .ms-tabs button {
+    padding-inline: 10px;
+  }
+
+  #play {
+    min-width: var(--size-touch);
+    padding-inline: 0;
+  }
+
+  #play span:last-child {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+    white-space: nowrap;
+  }
+
+  .steps {
+    justify-content: space-between;
+    gap: var(--space-3);
+    width: 100%;
+  }
 }
 
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font: 400 16px/26px -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic UI", "Meiryo", system-ui, sans-serif;
-}
-
-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  max-width: 480px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0 auto;
-  padding: max(48px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
-  text-align: center;
-}
-
-section {
-  width: 100%;
-}
-
-p {
-  margin: 0 0 24px;
-  text-wrap: balance;
-}
-
-h1 {
-  margin: 16px 0 8px;
-  font-size: 22px;
-  line-height: 32px;
-}
-
-.icon {
-  display: block;
-}
-
-.main-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 16px;
-  border-radius: 12px;
-  background: var(--accent);
-  color: var(--on-accent);
-  font-size: 15px;
-  font-weight: 600;
-  line-height: 20px;
-  text-decoration: none;
-}
-
-a:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
-
-.note {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 20px;
-}
-
-#hint {
-  min-height: 20px;
-  margin: 12px 0;
+@media (prefers-reduced-motion: reduce) {
+  .site *,
+  .site *::after {
+    transition: none !important;
+  }
 }

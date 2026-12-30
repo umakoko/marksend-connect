@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://marksend.pages.dev/sitemap.xml

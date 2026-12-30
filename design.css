@@ -147,6 +147,7 @@ button {
   --icon-camera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 9A1.8 1.8 0 0 1 5.3 7.2h2.2L9 4.8h6l1.5 2.4h2.2A1.8 1.8 0 0 1 20.5 9v8.2a1.8 1.8 0 0 1-1.8 1.8H5.3a1.8 1.8 0 0 1-1.8-1.8z'/%3E%3Ccircle cx='12' cy='12.8' r='3.3'/%3E%3C/svg%3E"); /* 画面を撮る */
   --icon-video: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='6.5' width='12.5' height='11' rx='2'/%3E%3Cpath d='M15.5 11l5.5-3v8l-5.5-3'/%3E%3C/svg%3E"); /* 録画する */
   --icon-pen: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4.3L15.8 4.9a1.7 1.7 0 0 1 2.4 0l.9.9a1.7 1.7 0 0 1 0 2.4L8.3 19zM13.5 7.2l3.3 3.3'/%3E%3C/svg%3E"); /* ペン */
+  --icon-motion: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='15.8' cy='8.2' r='5.2'/%3E%3Cpath stroke-dasharray='1.8 3.1' d='M7.2 11.6a5.2 5.2 0 1 0 6.3 6.6'/%3E%3Cpath d='M3 4.2h4.5M3 8h3'/%3E%3C/svg%3E"); /* 囲んで動かす */
   --icon-send: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' transform='translate(2.3 4) scale(.1122) translate(-289.5 -81)' d='M452.36 82.37A5 5 0 0 1 458.84 88.71Q436.34 147.87 416.82 208.07A6.59 6.59 0 0 1 406.91 211.34Q392.06 201.72 377.63 191.49A1.46 1.46 0 0 0 375.76 191.69Q364.46 202.78 353.81 214.5A4.45 4.45 0 0 1 346.15 211.57Q345.08 194.86 345 178.12A2.98 2.98 0 0 1 347.11 175.17Q350.31 173.8 353.73 173.14A0.93 0.93 0 0 0 354.08 172.94L405.42 126.55Q418.41 114.82 427.83 106.91Q419.22 110.35 405.42 119.09L336.37 162.81A6.12 6.12 0 0 1 331.18 163.45Q312.99 157.57 294.86 151.47A5.13 5.13 0 0 1 294.66 141.8Q373.46 111.95 452.36 82.37Z'/%3E%3C/svg%3E"); /* 送る */
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.8l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); /* できた */
   --icon-play: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath fill='%23000' stroke='none' d='M7 4.5v15l12-7.5z'/%3E%3C/svg%3E"); /* 再生 */
@@ -165,6 +166,7 @@ button {
 .ms-icon--camera { --icon: var(--icon-camera); }
 .ms-icon--video { --icon: var(--icon-video); }
 .ms-icon--pen { --icon: var(--icon-pen); }
+.ms-icon--motion { --icon: var(--icon-motion); }
 .ms-icon--send { --icon: var(--icon-send); }
 .ms-icon--check { --icon: var(--icon-check); }
 .ms-icon--play { --icon: var(--icon-play); }
